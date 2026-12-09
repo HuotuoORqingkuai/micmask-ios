@@ -32,7 +32,10 @@ final class CloudVoice: ObservableObject {
             .appendingPathComponent("micmask_up_\(Int(Date().timeIntervalSince1970)).wav")
         let outFile = try AVAudioFile(forWriting: outURL, settings: dstFormat.settings)
 
-        let converter = try AVAudioConverter(from: srcFormat, to: dstFormat)
+        guard let converter = AVAudioConverter(from: srcFormat, to: dstFormat) else {
+            throw NSError(domain: "MicMask", code: -7,
+                          userInfo: [NSLocalizedDescriptionKey: "无法创建音频转换器"])
+        }
         var readDone = false
         let inputBlock: AVAudioConverterInputBlock = { _, outStatus in
             if readDone {
