@@ -16,11 +16,14 @@ files = {
     "MicMaskAppApp.swift": uid(),
     "Models/AppConfig.swift": uid(),
     "Models/ModelFolderPicker.swift": uid(),
+    "Services/AudioRecorder.swift": uid(),
+    "Services/AudioProcessor.swift": uid(),
     "Views/ContentView.swift": uid(),
 }
 build_files = {k: uid() for k in files}
 group_main = uid()
 group_models = uid()
+group_services = uid()
 group_views = uid()
 proj_obj = uid()
 app_target = uid()
@@ -78,12 +81,16 @@ s += (f"\t\t{group_products} /* Products */ = {{\n\t\t\tisa = PBXGroup;\n\t\t\tc
       f"\t\t\t\t{product_ref} /* MicMaskApp.app */,\n\t\t\t);\n\t\t\tname = Products;\n\t\t\tsourceTree = \"<group>\";\n\t\t}};\n")
 s += (f"\t\t{group_main} /* MicMaskApp */ = {{\n\t\t\tisa = PBXGroup;\n\t\t\tchildren = (\n"
       f"\t\t\t\t{files['MicMaskAppApp.swift']} /* MicMaskAppApp.swift */,\n"
-      f"\t\t\t\t{group_models} /* Models */,\n\t\t\t\t{group_views} /* Views */,\n\t\t\t);\n"
+      f"\t\t\t\t{group_models} /* Models */,\n\t\t\t\t{group_services} /* Services */,\n\t\t\t\t{group_views} /* Views */,\n\t\t\t);\n"
       f"\t\t\tname = MicMaskApp;\n\t\t\tpath = MicMaskApp;\n\t\t\tsourceTree = \"<group>\";\n\t\t}};\n")
 s += (f"\t\t{group_models} /* Models */ = {{\n\t\t\tisa = PBXGroup;\n\t\t\tchildren = (\n"
       f"\t\t\t\t{files['Models/AppConfig.swift']} /* AppConfig.swift */,\n"
       f"\t\t\t\t{files['Models/ModelFolderPicker.swift']} /* ModelFolderPicker.swift */,\n\t\t\t);\n"
       f"\t\t\tname = Models;\n\t\t\tsourceTree = \"<group>\";\n\t\t}};\n")
+s += (f"\t\t{group_services} /* Services */ = {{\n\t\t\tisa = PBXGroup;\n\t\t\tchildren = (\n"
+      f"\t\t\t\t{files['Services/AudioRecorder.swift']} /* AudioRecorder.swift */,\n"
+      f"\t\t\t\t{files['Services/AudioProcessor.swift']} /* AudioProcessor.swift */,\n\t\t\t);\n"
+      f"\t\t\tname = Services;\n\t\t\tsourceTree = \"<group>\";\n\t\t}};\n")
 s += (f"\t\t{group_views} /* Views */ = {{\n\t\t\tisa = PBXGroup;\n\t\t\tchildren = (\n"
       f"\t\t\t\t{files['Views/ContentView.swift']} /* ContentView.swift */,\n\t\t\t);\n"
       f"\t\t\tname = Views;\n\t\t\tsourceTree = \"<group>\";\n\t\t}};\n")
@@ -152,6 +159,7 @@ common_tgt = ("\t\t\t\tASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;\n"
     "\t\t\t\tGENERATE_INFOPLIST_FILE = YES;\n"
     "\t\t\t\tINFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;\n"
     "\t\t\t\tINFOPLIST_KEY_UILaunchScreen_Generation = YES;\n"
+    "\t\t\t\tINFOPLIST_KEY_NSMicrophoneUsageDescription = \"需要使用麦克风录音，用于本地变声处理，音频不会上传\";\n"
     "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 15.0;\n"
     "\t\t\t\tMARKETING_VERSION = 0.1.0;\n"
     "\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.micmask.ios.app;\n"
