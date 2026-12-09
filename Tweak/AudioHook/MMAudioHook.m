@@ -218,3 +218,5 @@ typedef struct { float d[kRvcWindow]; } MMBlock;
     dispatch_semaphore_signal(_inSem);
     pthread_mutex_destroy(&_lock);
 }
+
+@end
