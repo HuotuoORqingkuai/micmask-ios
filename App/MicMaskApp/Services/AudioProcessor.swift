@@ -63,14 +63,14 @@ final class AudioProcessor {
         let b0 = eq.bands[0]
         b0.filterType = .lowShelf; b0.frequency = 260; b0.gain = preset.lowDb; b0.bypass = false
         let b1 = eq.bands[1]
-        b1.filterType = .peaking; b1.frequency = 2700; b1.bandwidth = 1.2; b1.gain = preset.presenceDb; b1.bypass = false
+        b1.filterType = .parametric; b1.frequency = 2700; b1.bandwidth = 1.2; b1.gain = preset.presenceDb; b1.bypass = false
         let b2 = eq.bands[2]
         b2.filterType = .highShelf; b2.frequency = 3200; b2.gain = preset.highDb; b2.bypass = false
 
         // 3) 混响：给声音加上空间感，破掉"干录音"的机器味
         let reverb = AVAudioUnitReverb()
         reverb.loadFactoryPreset(.smallRoom)
-        reverb.wetDryMixed = preset.reverbMix
+        reverb.wetDryMix = preset.reverbMix * 100   // wetDryMix 为 0~100 百分比
 
         engine.attach(player)
         engine.attach(timePitch)
