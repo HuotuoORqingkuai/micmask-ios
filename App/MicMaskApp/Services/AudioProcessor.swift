@@ -1,8 +1,27 @@
 import AVFoundation
 import Foundation
 
-// 录播变声：系统 AVAudioUnitTimePitch（phase vocoder）离线渲染。
-// 只改音高不改时长，非越狱可用，不需要 ORT / 模型。
+// 变声参数：音高偏移 + 三段均衡塑形音色 + 混响空间感
+// 纯 pitch shift 听起来像卡通；加 EQ 把喉腔共鸣位置移动后，才会"像换个人"
+struct VoicePreset {
+    var semitones: Float = 0     // 音高偏移（半音）
+    var lowDb: Float = 0         // 低频架式 @260Hz（胸声/喉音）
+    var presenceDb: Float = 0    // 峰式 @2700Hz（齿音/明亮度）
+    var highDb: Float = 0        // 高频架式 @3200Hz（女声共鸣区）
+    var reverbMix: Float = 0     // 混响湿度 0~0.4
+}
+
+// 预设：音高只小偏移（±3~5st 内最自然），主要靠 EQ 改变音色感知
+extension VoicePreset {
+    static let original = VoicePreset(semitones: 0, lowDb: 0, presenceDb: 0, highDb: 0, reverbMix: 0)
+    static let female   = VoicePreset(semitones: 3, lowDb: -5, presenceDb: 3, highDb: 4, reverbMix: 0.08)
+    static let loli     = VoicePreset(semitones: 5.5, lowDb: -7, presenceDb: 4, highDb: 5, reverbMix: 0.10)
+    static let boy      = VoicePreset(semitones: 2, lowDb: -3, presenceDb: 2, highDb: 2, reverbMix: 0)
+    static let uncle    = VoicePreset(semitones: -2.5, lowDb: 5, presenceDb: -2, highDb: -2, reverbMix: 0)
+    static let mature   = VoicePreset(semitones: -1, lowDb: 7, presenceDb: -1, highDb: -3, reverbMix: 0.12)
+    static let ethereal = VoicePreset(semitones: 0, lowDb: -2, presenceDb: 0, highDb: 2, reverbMix: 0.35)
+}
+
 enum AudioProcessorError: LocalizedError {
     case badSource
     case emptySource
@@ -18,8 +37,8 @@ enum AudioProcessorError: LocalizedError {
 }
 
 final class AudioProcessor {
-    // semitones: -24 ~ +24，正数女声向、负数男声向
-    static func pitchShift(source: URL, semitones: Float) throws -> URL {
+    // preset: 音色预设；extraSemitones: 用户微调（叠加在预设音高上）
+    static func process(source: URL, preset: VoicePreset, extraSemitones: Float = 0) throws -> URL {
         guard FileManager.default.fileExists(atPath: source.path) else {
             throw AudioProcessorError.badSource
         }
@@ -31,16 +50,36 @@ final class AudioProcessor {
 
         let engine = AVAudioEngine()
         let player = AVAudioPlayerNode()
+
+        // 1) 音高：小幅度偏移，overlap 拉满减少金属声
         let timePitch = AVAudioUnitTimePitch()
-        timePitch.pitch = semitones * 100   // cents
-        timePitch.rate = 1.0                // 只变调不变速
-        // 提高 FFT 质量，减少金属音（对短人声更干净）
+        timePitch.pitch = (preset.semitones + extraSemitones) * 100   // cents
+        timePitch.rate = 1.0
         timePitch.overlap = 8
+
+        // 2) 三段 EQ：移动喉腔共鸣位置 —— "像不像另一个人"的关键
+        let eq = AVAudioUnitEQ(numberOfBands: 3)
+        eq.globalGain = 0
+        let b0 = eq.bands[0]
+        b0.filterType = .lowShelf; b0.frequency = 260; b0.gain = preset.lowDb; b0.bypass = false
+        let b1 = eq.bands[1]
+        b1.filterType = .peaking; b1.frequency = 2700; b1.bandwidth = 1.2; b1.gain = preset.presenceDb; b1.bypass = false
+        let b2 = eq.bands[2]
+        b2.filterType = .highShelf; b2.frequency = 3200; b2.gain = preset.highDb; b2.bypass = false
+
+        // 3) 混响：给声音加上空间感，破掉"干录音"的机器味
+        let reverb = AVAudioUnitReverb()
+        reverb.loadFactoryPreset(.smallRoom)
+        reverb.wetDryMixed = preset.reverbMix
 
         engine.attach(player)
         engine.attach(timePitch)
+        engine.attach(eq)
+        engine.attach(reverb)
         engine.connect(player, to: timePitch, format: format)
-        engine.connect(timePitch, to: engine.mainMixerNode, format: format)
+        engine.connect(timePitch, to: eq, format: format)
+        engine.connect(eq, to: reverb, format: format)
+        engine.connect(reverb, to: engine.mainMixerNode, format: format)
 
         try engine.enableManualRenderingMode(.offline, format: format,
                                              maximumFrameCount: 4096)
@@ -51,7 +90,6 @@ final class AudioProcessor {
         let outURL = FileManager.default.urls(for: .documentDirectory,
                                               in: .userDomainMask)[0]
             .appendingPathComponent("micmask_out_\(Int(Date().timeIntervalSince1970)).m4a")
-        // 输出用 AAC .m4a，微信/系统分享面板普遍支持
         let settings: [String: Any] = [
             AVFormatIDKey: kAudioFormatMPEG4AAC,
             AVSampleRateKey: format.sampleRate,
@@ -64,25 +102,23 @@ final class AudioProcessor {
             throw AudioProcessorError.renderFailed("无法分配缓冲")
         }
 
-        // renderOffline 没有 .completed；靠连续空帧判断结束。
-        // 引擎刚启动 / player 刚拉流时前几次渲染可能是 0 帧，
-        // 不能一见 0 帧就 break（否则导出的是静音空文件）。
+        // 引擎刚启动时前几次渲染可能是 0 帧，连续 20 次空帧才算真正结束
         var rendered: Int64 = 0
         var consecutiveEmpty = 0
-        let maxFrames = Int64(totalFrames) + 65536   // 余量吃掉 TimePitch 尾部延迟
+        let maxFrames = Int64(totalFrames) + 65536
         while rendered < maxFrames {
             let status = try engine.renderOffline(4096, to: buffer)
             switch status {
             case .error:
                 throw AudioProcessorError.renderFailed("引擎渲染错误")
             case .cannotDoInCurrentContext:
-                continue   // 引擎暂时没数据，下一轮再拉
+                continue
             default:
                 break
             }
             if buffer.frameLength == 0 {
                 consecutiveEmpty += 1
-                if consecutiveEmpty >= 20 { break }   // 连续 20 次空帧 = 真正结束
+                if consecutiveEmpty >= 20 { break }
                 continue
             }
             consecutiveEmpty = 0

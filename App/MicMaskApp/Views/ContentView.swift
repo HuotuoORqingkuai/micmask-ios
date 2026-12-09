@@ -2,23 +2,40 @@ import SwiftUI
 import AVFoundation
 import UniformTypeIdentifiers
 
+struct PresetItem: Identifiable {
+    let id: String
+    let name: String
+    let icon: String
+    let desc: String
+    let preset: VoicePreset
+}
+
 struct ContentView: View {
     @StateObject private var recorder = AudioRecorder()
-    @State private var pitch: Float = 0
+    @State private var presetItems: [PresetItem] = [
+        PresetItem(id: "original", name: "原声", icon: "speaker.wave.2",
+                   desc: "不做处理，用于对比", preset: .original),
+        PresetItem(id: "female", name: "女声", icon: "person.crop.circle",
+                   desc: "男→女：音高+3，压胸声提共鸣，最常用", preset: .female),
+        PresetItem(id: "loli", name: "萝莉", icon: "face.smiling",
+                   desc: "偏高偏亮，音高+5.5，适合卡通感", preset: .loli),
+        PresetItem(id: "boy", name: "少年", icon: "figure.child",
+                   desc: "轻度偏亮，音高+2，自然日常", preset: .boy),
+        PresetItem(id: "uncle", name: "大叔", icon: "person.crop.square",
+                   desc: "女→男：音高-2.5，加厚胸声", preset: .uncle),
+        PresetItem(id: "mature", name: "御姐", icon: "moon.stars",
+                   desc: "低沉磁性，胸声+7", preset: .mature),
+        PresetItem(id: "ethereal", name: "空灵", icon: "sparkles",
+                   desc: "原音高+大混响，太空感", preset: .ethereal),
+    ]
+    @State private var selectedID = "female"
+    @State private var extraSemitones: Float = 0
     @State private var resultURL: URL?
-    @State private var status = "① 点「开始录音」说话 → ② 停止 → ③ 选音色 → ④ 生成变声"
+    @State private var status = "① 开始录音说话 → ② 停止 → ③ 选音色 → ④ 生成变声"
     @State private var busy = false
     @State private var showShare = false
     @State private var showImport = false
     @State private var audioPlayer: AVAudioPlayer?
-
-    private let presets: [(String, Float, String)] = [
-        ("原声", 0, "speaker.wave.2"),
-        ("萝莉", 10, "face.smiling"),
-        ("女声", 6, "person.crop.circle"),
-        ("大叔", -6, "person.crop.square"),
-        ("低沉", -10, "waveform"),
-    ]
 
     var body: some View {
         NavigationView {
@@ -43,7 +60,6 @@ struct ContentView: View {
                             .monospacedDigit()
                     }
                     if recorder.isRecording {
-                        // 输入电平条：说话时跳动的绿条 = 麦克风确实在收声
                         GeometryReader { geo in
                             ZStack(alignment: .leading) {
                                 Capsule().fill(Color.gray.opacity(0.3))
@@ -69,30 +85,38 @@ struct ContentView: View {
                     }
                 }
 
-                Section("② 选音色 / 调音") {
-                    HStack {
-                        ForEach(presets, id: \.0) { p in
-                            Button {
-                                pitch = p.1
-                                status = "已选「\(p.0)」（\(p.1 >= 0 ? "+" : "")\(Int(p.1)) 半音），点下方「生成变声音频」。"
-                            } label: {
-                                VStack(spacing: 4) {
-                                    Image(systemName: p.2).font(.body)
-                                    Text(p.0).font(.caption2)
+                Section("② 选音色（点选后生成）") {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 10) {
+                            ForEach(presetItems) { item in
+                                Button {
+                                    selectedID = item.id
+                                    status = "已选「\(item.name)」：\(item.desc)"
+                                } label: {
+                                    VStack(spacing: 4) {
+                                        Image(systemName: item.icon).font(.body)
+                                        Text(item.name).font(.caption)
+                                    }
+                                    .padding(.vertical, 8)
+                                    .frame(width: 72)
                                 }
-                                .frame(maxWidth: .infinity)
+                                .buttonStyle(.bordered)
+                                .tint(selectedID == item.id ? .blue : .gray)
                             }
-                            .buttonStyle(.bordered)
-                            .tint(pitch == p.1 ? .blue : .gray)
                         }
+                        .padding(.vertical, 4)
+                    }
+                    if let item = presetItems.first(where: { $0.id == selectedID }) {
+                        Text("\(item.name)：\(item.desc)")
+                            .font(.caption).foregroundColor(.secondary)
                     }
                     HStack {
                         Text("微调").font(.caption)
-                        Slider(value: $pitch, in: -24 ... 24, step: 1)
-                        Text("\(Int(pitch))").font(.caption).monospacedDigit()
-                            .frame(width: 32)
+                        Slider(value: $extraSemitones, in: -6 ... 6, step: 0.5)
+                        Text(extraSemitones >= 0 ? "+\(String(format: "%.1f", extraSemitones))" : String(format: "%.1f", extraSemitones))
+                            .font(.caption).monospacedDigit().frame(width: 40)
                     }
-                    Text("正数偏高（女声向），负数偏低（男声向），0 为原声。")
+                    Text("微调是在音色基础上加/减音高（半音）。音高偏移越大越假，±3 内最自然。")
                         .font(.caption).foregroundColor(.secondary)
                 }
 
@@ -133,15 +157,18 @@ struct ContentView: View {
 
     private func generate() {
         guard let src = recorder.recordedURL else { return }
+        let item = presetItems.first(where: { $0.id == selectedID })!
+        let fine = extraSemitones
         busy = true
-        status = "处理中…"
-        // 离线渲染放后台线程，别卡 UI
+        status = "处理中…（\(item.name)）"
         DispatchQueue.global(qos: .userInitiated).async {
             do {
-                let out = try AudioProcessor.pitchShift(source: src, semitones: pitch)
+                let out = try AudioProcessor.process(source: src,
+                                                     preset: item.preset,
+                                                     extraSemitones: fine)
                 DispatchQueue.main.async {
                     resultURL = out
-                    status = "✓ 已生成（\(Int(pitch)) 半音），点「试听变声」确认有声音，再分享。"
+                    status = "✓ 已生成（\(item.name)），试听对比原声，满意后分享。"
                     busy = false
                 }
             } catch {
