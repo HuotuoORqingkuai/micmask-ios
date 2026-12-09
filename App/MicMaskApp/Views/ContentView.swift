@@ -34,13 +34,13 @@ struct ContentView: View {
                 }
 
                 Section("参数") {
-                    Slider(value: $cfg.pitch, in: -24...24, step: 1) {
+                    Slider(value: $cfg.pitch, in: -24 ... 24, step: 1) {
                         Text("半音偏移 \(Int(cfg.pitch))")
                     }.onChange(of: cfg.pitch) { _ in cfg.save() }
                     Slider(value: $cfg.indexRate, in: 0...1, step: 0.05) {
                         Text("检索比例 \(cfg.indexRate, specifier: "%.2f")")
                     }.onChange(of: cfg.indexRate) { _ in cfg.save() }
-                    Slider(value: $cfg.silenceGate, in: -70...-20, step: 1) {
+                    Slider(value: $cfg.silenceGate, in: -70 ... -20, step: 1) {
                         Text("静音门限 \(Int(cfg.silenceGate)) dBFS")
                     }.onChange(of: cfg.silenceGate) { _ in cfg.save() }
                 }
