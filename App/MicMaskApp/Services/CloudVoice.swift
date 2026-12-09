@@ -83,7 +83,7 @@ final class CloudVoice: ObservableObject {
 
     // 上传换声。完成回调主线程。
     func convert(source: URL, voice: String, upKey: Int,
-                 completion: @escaping (Result<URL, String>) -> Void) {
+                 completion: @escaping (Result<URL, Error>) -> Void) {
         guard !busy else { return }
         busy = true
         status = "准备音频…"
@@ -130,7 +130,7 @@ final class CloudVoice: ObservableObject {
             } catch {
                 DispatchQueue.main.async {
                     self.busy = false
-                    completion(.failure(error.localizedDescription))
+                    completion(.failure(error))
                 }
             }
         }

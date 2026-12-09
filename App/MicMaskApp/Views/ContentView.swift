@@ -217,8 +217,8 @@ struct ContentView: View {
             case .success(let url):
                 resultURL = url
                 status = "✓ AI 变声完成（\(key >= 0 ? "+" : "")\(key) 半音），试听后可分享。"
-            case .failure(let msg):
-                status = "✗ AI 变声失败：\(msg)"
+            case .failure(let err):
+                status = "✗ AI 变声失败：\(err.localizedDescription)"
             }
         }
     }

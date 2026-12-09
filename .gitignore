@@ -1,1 +1,12 @@
 outputs/
+rvc-server/py310/
+rvc-server/models/
+rvc-server/base_model/
+rvc-server/*.onnx
+rvc-server/*.wav
+rvc-server/*.mp3
+rvc-server/service.log
+rvc-server/pip*.log
+rvc-server/dl.py
+rvc-server/src_*.py
+rvc-server/test_out_*.wav
