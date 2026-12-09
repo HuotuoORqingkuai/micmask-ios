@@ -1,0 +1,122 @@
+name: Build MicMask iOS
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  THEOS: ${{ github.workspace }}/theos
+  IOS_SDK: iPhoneOS16.5.sdk
+
+jobs:
+  # ---------- 1. Tweak -> .deb ----------
+  tweak:
+    name: Build Tweak (.deb)
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src
+
+      - name: Install build deps
+        run: |
+          brew install dpkg ldid rsync
+          git clone --recursive https://github.com/theos/theos.git "$THEOS"
+          # Theos 官方 SDK（含私有头文件），只拉需要的 16.5，避免仓库过大
+          mkdir -p "$THEOS/sdks"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git "$THEOS/sdks-all"
+          cd "$THEOS/sdks-all"
+          git sparse-checkout set "$IOS_SDK"
+          cp -R "$IOS_SDK" "$THEOS/sdks/"
+
+      - name: Build tweak package
+        working-directory: src/Tweak
+        run: |
+          make clean || true
+          make package DEBUG=0
+
+      - name: Collect deb
+        run: |
+          mkdir -p artifacts
+          cp src/Tweak/packages/*.deb artifacts/ || {
+            echo "::error::no .deb produced"; exit 1;
+          }
+          ls -lh artifacts/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: micmask-tweak-deb
+          path: artifacts/*.deb
+          if-no-files-found: error
+
+  # ---------- 2. 宿主配置 App -> .ipa ----------
+  app:
+    name: Build Config App (.ipa)
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src
+
+      - name: Generate Xcode project
+        working-directory: src/App
+        run: python3 generate_xcodeproj.py
+
+      - name: Build app (unsigned)
+        working-directory: src/App
+        run: |
+          xcodebuild -project MicMaskApp.xcodeproj \
+            -scheme MicMaskApp \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package & pseudo-sign IPA
+        working-directory: src/App
+        run: |
+          APP="build/Build/Products/Release-iphoneos/MicMaskApp.app"
+          test -d "$APP" || { echo "::error::app bundle missing"; exit 1; }
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          # ldid -S 假签名，越狱机可装；不签名真机装不上
+          ldid -S Payload/MicMaskApp.app/MicMaskApp
+          zip -qry ../../micmask-config-app.ipa Payload
+
+      - name: Collect ipa
+        run: |
+          mkdir -p artifacts
+          cp micmask-config-app.ipa artifacts/
+          ls -lh artifacts/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: micmask-config-app-ipa
+          path: artifacts/*.ipa
+          if-no-files-found: error
+
+  # ---------- 3. 打 v* tag 时发布到 Release ----------
+  release:
+    name: Publish Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [tweak, app]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Publish
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/**/*
+          generate_release_notes: true

@@ -1,0 +1,9 @@
+Package: com.micmask.ios
+Name: MicMask iOS
+Version: 0.1.0
+Architecture: iphoneos-arm
+Description: 本地 RVC 实时变声，hook 微信麦克风采集链路，PCM 旁路送推理后回写。
+Maintainer: MicMask
+Author: MicMask
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader

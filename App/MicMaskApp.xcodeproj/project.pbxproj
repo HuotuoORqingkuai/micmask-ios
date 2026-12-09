@@ -1,0 +1,238 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0BD4E3182BE8462CAFE4ACF1 /* MicMaskAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FFA1DAA456C4E7997CF63B7 /* MicMaskAppApp.swift */; };
+		82FAF470BF194661A5836998 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12E19956D2EA4E5FBAF6BA63 /* AppConfig.swift */; };
+		8C9FE38B950144029DED9A4E /* ModelFolderPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3EFCFDD32A14BD2B0C38939 /* ModelFolderPicker.swift */; };
+		3719B53583A447018715F2BB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF4F41D668754181AC6EE1BD /* ContentView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		4FFA1DAA456C4E7997CF63B7 /* MicMaskAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MicMaskAppApp.swift; path = MicMaskApp/MicMaskAppApp.swift; sourceTree = GROUP; };
+		12E19956D2EA4E5FBAF6BA63 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppConfig.swift; path = MicMaskApp/Models/AppConfig.swift; sourceTree = GROUP; };
+		B3EFCFDD32A14BD2B0C38939 /* ModelFolderPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ModelFolderPicker.swift; path = MicMaskApp/Models/ModelFolderPicker.swift; sourceTree = GROUP; };
+		EF4F41D668754181AC6EE1BD /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ContentView.swift; path = MicMaskApp/Views/ContentView.swift; sourceTree = GROUP; };
+		79E7F041864B491789318899 /* MicMaskApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MicMaskApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		12EAFBD971AC477C82EF6D4F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		9B4E1A7333764F328D8925E0 = {
+			isa = PBXGroup;
+			children = (
+				BBB5E855659F4FE1B54BF34F /* MicMaskApp */,
+				CA29ED579AD2463AA579458B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CA29ED579AD2463AA579458B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				79E7F041864B491789318899 /* MicMaskApp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BBB5E855659F4FE1B54BF34F /* MicMaskApp */ = {
+			isa = PBXGroup;
+			children = (
+				4FFA1DAA456C4E7997CF63B7 /* MicMaskAppApp.swift */,
+				E04A5F9A05194AEF84D31C64 /* Models */,
+				53FE0BA2424F4D0CA4CA27F0 /* Views */,
+			);
+			name = MicMaskApp;
+			path = MicMaskApp;
+			sourceTree = "<group>";
+		};
+		E04A5F9A05194AEF84D31C64 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				12E19956D2EA4E5FBAF6BA63 /* AppConfig.swift */,
+				B3EFCFDD32A14BD2B0C38939 /* ModelFolderPicker.swift */,
+			);
+			name = Models;
+			sourceTree = "<group>";
+		};
+		53FE0BA2424F4D0CA4CA27F0 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				EF4F41D668754181AC6EE1BD /* ContentView.swift */,
+			);
+			name = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		814DDD672E5347D68FE42340 /* MicMaskApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 96C309C749F3486FA5580854 /* Build configuration list for PBXNativeTarget "MicMaskApp" */;
+			buildPhases = (
+				613B5B913DC64CF995210212 /* Sources */,
+				12EAFBD971AC477C82EF6D4F /* Frameworks */,
+				4BED479FFA41435DBCDF027C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MicMaskApp;
+			productName = MicMaskApp;
+			productReference = 79E7F041864B491789318899 /* MicMaskApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E5ECB46E56744BE6ABC4C24D /* Project object */ = {
+			isa = PBXProject;
+			attributes = { LastUpgradeCheck = 1500; };
+			buildConfigurationList = 9722582FF5C04C24AE01A6A7 /* Build configuration list for PBXProject "MicMaskApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = ( en, Base, );
+			mainGroup = 9B4E1A7333764F328D8925E0;
+			productRefGroup = CA29ED579AD2463AA579458B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				814DDD672E5347D68FE42340 /* MicMaskApp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		613B5B913DC64CF995210212 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0BD4E3182BE8462CAFE4ACF1 /* MicMaskAppApp.swift in Sources */,
+				82FAF470BF194661A5836998 /* AppConfig.swift in Sources */,
+				8C9FE38B950144029DED9A4E /* ModelFolderPicker.swift in Sources */,
+				3719B53583A447018715F2BB /* ContentView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		}};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4BED479FFA41435DBCDF027C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		EE037FC8B846486EB8C1AAA3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		35A71602888B411E852D75C4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		E2E049820083466D912C73BC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.micmask.ios.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A42085D5BD0E4376B46C2BC8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.micmask.ios.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9722582FF5C04C24AE01A6A7 /* Build configuration list for PBXProject "MicMaskApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EE037FC8B846486EB8C1AAA3 /* Debug */,
+				35A71602888B411E852D75C4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		96C309C749F3486FA5580854 /* Build configuration list for PBXNativeTarget "MicMaskApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E2E049820083466D912C73BC /* Debug */,
+				A42085D5BD0E4376B46C2BC8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = E5ECB46E56744BE6ABC4C24D /* Project object */;
+}
