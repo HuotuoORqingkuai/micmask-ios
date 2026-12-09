@@ -9,7 +9,7 @@
 // RVC 链路：HuBERT 提内容特征 -> 自相关提 F0 并变调 -> Generator 合成波形。
 // 各家 ONNX 导出的输入名不一致，动态查询并按语义匹配；ORT 关闭时走 DSP 降级。
 static const NSUInteger kRvcSampleRate = 16000;   // RVC 模型统一 16k
-static const NSUInteger kHubertHop     = 320;     // 20ms @16k
+static const NSUInteger kHubertHop     __attribute__((unused)) = 320;     // 20ms @16k
 static const NSUInteger kF0MinHz       = 50;
 static const NSUInteger kF0MaxHz       = 1100;
 
@@ -27,6 +27,7 @@ void MMLinearResample(const float *in, NSUInteger inCount, float *out, NSUIntege
 }
 
 // 自相关基频估计，逐帧输出 F0(Hz)。静音帧返回 0。
+static void extractF0(const float *pcm, NSUInteger count, NSUInteger hop, float *f0, NSUInteger *frameCount) __attribute__((unused));
 static void extractF0(const float *pcm, NSUInteger count, NSUInteger hop, float *f0, NSUInteger *frameCount) {
     NSUInteger frames = count / hop;
     if (frames == 0) frames = 1;

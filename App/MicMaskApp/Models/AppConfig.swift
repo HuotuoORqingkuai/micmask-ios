@@ -66,11 +66,20 @@ final class AppConfig: ObservableObject {
     }
 
     private func chmodTree(_ path: String) {
-        let task = Process()
-        task.launchPath = "/bin/chmod"
-        task.arguments = ["-R", "a+rX", path]
-        task.launch()
-        task.waitUntilExit()
+        // iOS 上 Process 不可用（私有 API），改用 FileManager 递归放宽权限。
+        // 越狱下注入进程以目标 App 身份读文件，需模型目录对其他用户可读。
+        let fm = FileManager.default
+        guard fm.fileExists(atPath: path) else { return }
+        func apply(_ dir: String) {
+            if let e = fm.enumerator(atPath: dir) {
+                for case let rel as String in e {
+                    let p = (dir as NSString).appendingPathComponent(rel)
+                    try? fm.setAttributes([.posixPermissions: 0o644], ofItemAtPath: p)
+                }
+            }
+            try? fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: dir)
+        }
+        apply(path)
     }
 
     // 写 plist 后发 Darwin 通知，tweak 热更新，无需重启微信
