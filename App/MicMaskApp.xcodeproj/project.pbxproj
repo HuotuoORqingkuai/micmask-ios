@@ -7,22 +7,22 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0BD4E3182BE8462CAFE4ACF1 /* MicMaskAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FFA1DAA456C4E7997CF63B7 /* MicMaskAppApp.swift */; };
-		82FAF470BF194661A5836998 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12E19956D2EA4E5FBAF6BA63 /* AppConfig.swift */; };
-		8C9FE38B950144029DED9A4E /* ModelFolderPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3EFCFDD32A14BD2B0C38939 /* ModelFolderPicker.swift */; };
-		3719B53583A447018715F2BB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF4F41D668754181AC6EE1BD /* ContentView.swift */; };
+		EF43ABF0C1D64DBE8AC95DFF /* MicMaskAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 481100F43AA0465492C83C0B /* MicMaskAppApp.swift */; };
+		2460C35A344841E88967D873 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BFC96E381BE4656AD6A5F85 /* AppConfig.swift */; };
+		9B7A564B687D465287217B37 /* ModelFolderPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDE37D8B66D45D6855C2AAA /* ModelFolderPicker.swift */; };
+		344DC8EDB0CA4EE8BF8C4B0F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E8836FD0194BFAB4A72435 /* ContentView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		4FFA1DAA456C4E7997CF63B7 /* MicMaskAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MicMaskAppApp.swift; path = MicMaskApp/MicMaskAppApp.swift; sourceTree = GROUP; };
-		12E19956D2EA4E5FBAF6BA63 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppConfig.swift; path = MicMaskApp/Models/AppConfig.swift; sourceTree = GROUP; };
-		B3EFCFDD32A14BD2B0C38939 /* ModelFolderPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ModelFolderPicker.swift; path = MicMaskApp/Models/ModelFolderPicker.swift; sourceTree = GROUP; };
-		EF4F41D668754181AC6EE1BD /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ContentView.swift; path = MicMaskApp/Views/ContentView.swift; sourceTree = GROUP; };
-		79E7F041864B491789318899 /* MicMaskApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MicMaskApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		481100F43AA0465492C83C0B /* MicMaskAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MicMaskAppApp.swift; path = MicMaskAppApp.swift; sourceTree = GROUP; };
+		8BFC96E381BE4656AD6A5F85 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppConfig.swift; path = Models/AppConfig.swift; sourceTree = GROUP; };
+		9FDE37D8B66D45D6855C2AAA /* ModelFolderPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ModelFolderPicker.swift; path = Models/ModelFolderPicker.swift; sourceTree = GROUP; };
+		F8E8836FD0194BFAB4A72435 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ContentView.swift; path = Views/ContentView.swift; sourceTree = GROUP; };
+		8808BD7023964E02A632C190 /* MicMaskApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MicMaskApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		12EAFBD971AC477C82EF6D4F /* Frameworks */ = {
+		18E0AC000DC540EF94C1947D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -32,46 +32,46 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		9B4E1A7333764F328D8925E0 = {
+		023080F558C24258B6CF45B7 = {
 			isa = PBXGroup;
 			children = (
-				BBB5E855659F4FE1B54BF34F /* MicMaskApp */,
-				CA29ED579AD2463AA579458B /* Products */,
+				BB9E7B520E18428A8E26ACA7 /* MicMaskApp */,
+				DA0CBD477A5D450DA52CF34C /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		CA29ED579AD2463AA579458B /* Products */ = {
+		DA0CBD477A5D450DA52CF34C /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				79E7F041864B491789318899 /* MicMaskApp.app */,
+				8808BD7023964E02A632C190 /* MicMaskApp.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		BBB5E855659F4FE1B54BF34F /* MicMaskApp */ = {
+		BB9E7B520E18428A8E26ACA7 /* MicMaskApp */ = {
 			isa = PBXGroup;
 			children = (
-				4FFA1DAA456C4E7997CF63B7 /* MicMaskAppApp.swift */,
-				E04A5F9A05194AEF84D31C64 /* Models */,
-				53FE0BA2424F4D0CA4CA27F0 /* Views */,
+				481100F43AA0465492C83C0B /* MicMaskAppApp.swift */,
+				FFE187845622475EB421CDBF /* Models */,
+				D988DC5EE1FD4A578F1CC656 /* Views */,
 			);
 			name = MicMaskApp;
 			path = MicMaskApp;
 			sourceTree = "<group>";
 		};
-		E04A5F9A05194AEF84D31C64 /* Models */ = {
+		FFE187845622475EB421CDBF /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				12E19956D2EA4E5FBAF6BA63 /* AppConfig.swift */,
-				B3EFCFDD32A14BD2B0C38939 /* ModelFolderPicker.swift */,
+				8BFC96E381BE4656AD6A5F85 /* AppConfig.swift */,
+				9FDE37D8B66D45D6855C2AAA /* ModelFolderPicker.swift */,
 			);
 			name = Models;
 			sourceTree = "<group>";
 		};
-		53FE0BA2424F4D0CA4CA27F0 /* Views */ = {
+		D988DC5EE1FD4A578F1CC656 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				EF4F41D668754181AC6EE1BD /* ContentView.swift */,
+				F8E8836FD0194BFAB4A72435 /* ContentView.swift */,
 			);
 			name = Views;
 			sourceTree = "<group>";
@@ -79,13 +79,13 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		814DDD672E5347D68FE42340 /* MicMaskApp */ = {
+		CE6CD70E281E4F0EB1A96DDB /* MicMaskApp */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 96C309C749F3486FA5580854 /* Build configuration list for PBXNativeTarget "MicMaskApp" */;
+			buildConfigurationList = 59E2D9CD00D440A089B628D1 /* Build configuration list for PBXNativeTarget "MicMaskApp" */;
 			buildPhases = (
-				613B5B913DC64CF995210212 /* Sources */,
-				12EAFBD971AC477C82EF6D4F /* Frameworks */,
-				4BED479FFA41435DBCDF027C /* Resources */,
+				089A1E8ACC78407A8B0192BC /* Sources */,
+				18E0AC000DC540EF94C1947D /* Frameworks */,
+				000F0B9FA3ED48EF974D348D /* Resources */,
 			);
 			buildRules = (
 			);
@@ -93,46 +93,46 @@
 			);
 			name = MicMaskApp;
 			productName = MicMaskApp;
-			productReference = 79E7F041864B491789318899 /* MicMaskApp.app */;
+			productReference = 8808BD7023964E02A632C190 /* MicMaskApp.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		E5ECB46E56744BE6ABC4C24D /* Project object */ = {
+		379A4F62097E415D8B9BFF85 /* Project object */ = {
 			isa = PBXProject;
 			attributes = { LastUpgradeCheck = 1500; };
-			buildConfigurationList = 9722582FF5C04C24AE01A6A7 /* Build configuration list for PBXProject "MicMaskApp" */;
+			buildConfigurationList = 03583E11D2B0464C8630A55A /* Build configuration list for PBXProject "MicMaskApp" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = ( en, Base, );
-			mainGroup = 9B4E1A7333764F328D8925E0;
-			productRefGroup = CA29ED579AD2463AA579458B /* Products */;
+			mainGroup = 023080F558C24258B6CF45B7;
+			productRefGroup = DA0CBD477A5D450DA52CF34C /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				814DDD672E5347D68FE42340 /* MicMaskApp */,
+				CE6CD70E281E4F0EB1A96DDB /* MicMaskApp */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXSourcesBuildPhase section */
-		613B5B913DC64CF995210212 /* Sources */ = {
+		089A1E8ACC78407A8B0192BC /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0BD4E3182BE8462CAFE4ACF1 /* MicMaskAppApp.swift in Sources */,
-				82FAF470BF194661A5836998 /* AppConfig.swift in Sources */,
-				8C9FE38B950144029DED9A4E /* ModelFolderPicker.swift in Sources */,
-				3719B53583A447018715F2BB /* ContentView.swift in Sources */,
+				EF43ABF0C1D64DBE8AC95DFF /* MicMaskAppApp.swift in Sources */,
+				2460C35A344841E88967D873 /* AppConfig.swift in Sources */,
+				9B7A564B687D465287217B37 /* ModelFolderPicker.swift in Sources */,
+				344DC8EDB0CA4EE8BF8C4B0F /* ContentView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		}};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXResourcesBuildPhase section */
-		4BED479FFA41435DBCDF027C /* Resources */ = {
+		000F0B9FA3ED48EF974D348D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -142,7 +142,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		EE037FC8B846486EB8C1AAA3 /* Debug */ = {
+		358058B1CB9F486AB684D637 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -157,7 +157,7 @@
 			};
 			name = Debug;
 		};
-		35A71602888B411E852D75C4 /* Release */ = {
+		583AFBC3C40A4CD08656F298 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -172,7 +172,7 @@
 			};
 			name = Release;
 		};
-		E2E049820083466D912C73BC /* Debug */ = {
+		BF1E2C6AEE934388B3478F52 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -191,7 +191,7 @@
 			};
 			name = Debug;
 		};
-		A42085D5BD0E4376B46C2BC8 /* Release */ = {
+		CDBDAE810DB04FF491D985BF /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -213,20 +213,20 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		9722582FF5C04C24AE01A6A7 /* Build configuration list for PBXProject "MicMaskApp" */ = {
+		03583E11D2B0464C8630A55A /* Build configuration list for PBXProject "MicMaskApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				EE037FC8B846486EB8C1AAA3 /* Debug */,
-				35A71602888B411E852D75C4 /* Release */,
+				358058B1CB9F486AB684D637 /* Debug */,
+				583AFBC3C40A4CD08656F298 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		96C309C749F3486FA5580854 /* Build configuration list for PBXNativeTarget "MicMaskApp" */ = {
+		59E2D9CD00D440A089B628D1 /* Build configuration list for PBXNativeTarget "MicMaskApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				E2E049820083466D912C73BC /* Debug */,
-				A42085D5BD0E4376B46C2BC8 /* Release */,
+				BF1E2C6AEE934388B3478F52 /* Debug */,
+				CDBDAE810DB04FF491D985BF /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -234,5 +234,5 @@
 /* End XCConfigurationList section */
 
 	};
-	rootObject = E5ECB46E56744BE6ABC4C24D /* Project object */;
+	rootObject = 379A4F62097E415D8B9BFF85 /* Project object */;
 }

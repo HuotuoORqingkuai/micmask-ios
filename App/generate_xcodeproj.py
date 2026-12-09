@@ -43,9 +43,11 @@ def pbx_build_file(ref):
 
 def pbx_file_ref(rel):
     name = os.path.basename(rel)
+    # 路径相对所属 group：MicMaskAppApp.swift 在 group_main(path=MicMaskApp) 下，
+    # 用 basename；Models/xxx 在 group_models 下，用 Models/xxx。
     return (f"\t\t{files[rel]} /* {name} */ = {{isa = PBXFileReference; "
             f"lastKnownFileType = sourcecode.swift; name = {name}; "
-            f"path = MicMaskApp/{rel}; sourceTree = GROUP; }};\n")
+            f"path = {rel}; sourceTree = GROUP; }};\n")
 
 s = ""
 s += "// !$*UTF8*$!\n{\n\tarchiveVersion = 1;\n\tclasses = {\n\t};\n\tobjectVersion = 56;\n\tobjects = {\n\n"
