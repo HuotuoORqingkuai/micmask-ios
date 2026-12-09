@@ -60,27 +60,18 @@ final class AudioProcessor {
             throw AudioProcessorError.renderFailed("无法分配缓冲")
         }
 
-        var rendered: AVAudioFrameCount = 0
-        let maxFrames = AVAudioFrameCount(min(Int64(UINT32_MAX), Int64(totalFrames) + 4096))
+        // renderOffline 没有 .completed；渲染结束靠 frameLength == 0 判断。
+        // 多渲染一块（+4096）吃掉 TimePitch 的尾部延迟。
+        var rendered: Int64 = 0
+        let maxFrames = Int64(totalFrames) + 4096
         while rendered < maxFrames {
             let status = try engine.renderOffline(4096, to: buffer)
-            if buffer.frameLength > 0 {
-                try outFile.write(from: buffer)
+            if status == .error {
+                throw AudioProcessorError.renderFailed("引擎渲染错误")
             }
-            rendered += buffer.frameLength
-            switch status {
-            case .success:
-                continue
-            case .completed:
-                break
-            case .cannotDoInCurrentContext:
-                throw AudioProcessorError.renderFailed("引擎忙")
-            case .insufficientDataFromInputNode:
-                throw AudioProcessorError.renderFailed("输入节点数据不足")
-            @unknown default:
-                break
-            }
-            if status != .success { break }
+            if buffer.frameLength == 0 { break }  // 无更多输出 = 渲染完成
+            try outFile.write(from: buffer)
+            rendered += Int64(buffer.frameLength)
         }
 
         engine.stop()
