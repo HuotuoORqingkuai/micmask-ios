@@ -5,11 +5,13 @@ import Foundation
 // 只改音高不改时长，非越狱可用，不需要 ORT / 模型。
 enum AudioProcessorError: LocalizedError {
     case badSource
+    case emptySource
     case renderFailed(String)
 
     var errorDescription: String? {
         switch self {
         case .badSource: return "源音频无法读取"
+        case .emptySource: return "源音频没有内容（0 帧）"
         case .renderFailed(let s): return "渲染失败：\(s)"
         }
     }
@@ -25,6 +27,7 @@ final class AudioProcessor {
         let srcFile = try AVAudioFile(forReading: source)
         let format = srcFile.processingFormat
         let totalFrames = srcFile.length
+        guard totalFrames > 0 else { throw AudioProcessorError.emptySource }
 
         let engine = AVAudioEngine()
         let player = AVAudioPlayerNode()
@@ -43,6 +46,7 @@ final class AudioProcessor {
                                              maximumFrameCount: 4096)
         try engine.start()
         player.scheduleFile(srcFile, at: nil)
+        player.play()   // 关键：先 play 再渲染，否则前几帧可能拉不到数据
 
         let outURL = FileManager.default.urls(for: .documentDirectory,
                                               in: .userDomainMask)[0]
@@ -60,18 +64,33 @@ final class AudioProcessor {
             throw AudioProcessorError.renderFailed("无法分配缓冲")
         }
 
-        // renderOffline 没有 .completed；渲染结束靠 frameLength == 0 判断。
-        // 多渲染一块（+4096）吃掉 TimePitch 的尾部延迟。
+        // renderOffline 没有 .completed；靠连续空帧判断结束。
+        // 引擎刚启动 / player 刚拉流时前几次渲染可能是 0 帧，
+        // 不能一见 0 帧就 break（否则导出的是静音空文件）。
         var rendered: Int64 = 0
-        let maxFrames = Int64(totalFrames) + 4096
+        var consecutiveEmpty = 0
+        let maxFrames = Int64(totalFrames) + 65536   // 余量吃掉 TimePitch 尾部延迟
         while rendered < maxFrames {
             let status = try engine.renderOffline(4096, to: buffer)
-            if status == .error {
+            switch status {
+            case .error:
                 throw AudioProcessorError.renderFailed("引擎渲染错误")
+            case .cannotDoInCurrentContext:
+                continue   // 引擎暂时没数据，下一轮再拉
+            default:
+                break
             }
-            if buffer.frameLength == 0 { break }  // 无更多输出 = 渲染完成
+            if buffer.frameLength == 0 {
+                consecutiveEmpty += 1
+                if consecutiveEmpty >= 20 { break }   // 连续 20 次空帧 = 真正结束
+                continue
+            }
+            consecutiveEmpty = 0
             try outFile.write(from: buffer)
             rendered += Int64(buffer.frameLength)
+        }
+        guard rendered > 0 else {
+            throw AudioProcessorError.renderFailed("没有渲染出任何音频（源文件可能损坏）")
         }
 
         engine.stop()
