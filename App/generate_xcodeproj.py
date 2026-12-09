@@ -117,7 +117,9 @@ s += ("/* Begin PBXSourcesBuildPhase section */\n"
       f"\t\t{phase_sources} /* Sources */ = {{\n\t\t\tisa = PBXSourcesBuildPhase;\n"
       f"\t\t\tbuildActionMask = 2147483647;\n\t\t\tfiles = (\n")
 for r in files: s += f"\t\t\t\t{build_files[r]} /* {os.path.basename(r)} in Sources */,\n"
-s += ("\t\t\t);\n\t\t\trunOnlyForDeploymentPostprocessing = 0;\n\t\t}};\n"
+# 注意：此段是普通字符串（无 f 前缀），不能写 }}（那是 f-string 的转义写法），
+# 否则会输出两个 } 导致 pbxproj 解析失败。
+s += ("\t\t\t);\n\t\t\trunOnlyForDeploymentPostprocessing = 0;\n\t\t};\n"
       "/* End PBXSourcesBuildPhase section */\n\n")
 
 # Resources phase

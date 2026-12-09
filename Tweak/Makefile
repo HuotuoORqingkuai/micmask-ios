@@ -1,10 +1,12 @@
-TARGET := micmask
+# TARGET 是 Theos 工具链标识（平台:编译器:SDK:最低系统版本），不是项目名。
+# 项目名由 TWEAK_NAME 指定。原先写成 TARGET := micmask 会被当成不存在的工具链。
+TARGET := iphone:clang:latest:15.0
 TYPE := Tweak
 ARCHS := arm64
 
 include $(THEOS)/makefiles/common.mk
 
-TWEAK_NAME = $(TARGET)
+TWEAK_NAME = micmask
 micmask_FILES = Tweak.xm MMConfig.m AudioHook/MMAudioHook.m RVCBridge/MMRVCEngine.mm RVCBridge/MMIndexStore.mm
 micmask_FRAMEWORKS = Foundation AudioToolbox AVFoundation Accelerate CoreFoundation
 micmask_CXXFLAGS = -std=c++17 -O2 -I$(THEOS)/include
