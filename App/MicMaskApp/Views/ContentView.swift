@@ -12,6 +12,7 @@ struct PresetItem: Identifiable {
 
 struct ContentView: View {
     @StateObject private var recorder = AudioRecorder()
+    @StateObject private var cloud = CloudVoice()
     @State private var presetItems: [PresetItem] = [
         PresetItem(id: "original", name: "原声", icon: "speaker.wave.2",
                    desc: "不做处理，用于对比", preset: .original),
@@ -30,6 +31,7 @@ struct ContentView: View {
     ]
     @State private var selectedID = "female"
     @State private var extraSemitones: Float = 0
+    @State private var aiUpKey: Float = 4
     @State private var resultURL: URL?
     @State private var status = "① 开始录音说话 → ② 停止 → ③ 选音色 → ④ 生成变声"
     @State private var busy = false
@@ -121,9 +123,36 @@ struct ContentView: View {
                 }
 
                 Section {
-                    Button("③ 生成变声音频") { generate() }
+                    Button("③ 生成变声音频（本机 DSP）") { generate() }
                         .disabled(busy || recorder.recordedURL == nil)
                     if busy { ProgressView() }
+                }
+
+                // ---------- 云端 AI 变声 ----------
+                Section("③+ AI 变声（云端 RVC，效果最佳）") {
+                    HStack {
+                        Text("服务器").font(.caption)
+                        TextField("http://192.168.1.2:8790", text: $cloud.serverURL)
+                            .keyboardType(.URL)
+                            .autocapitalization(.none)
+                            .disableAutocorrection(true)
+                            .font(.caption)
+                    }
+                    HStack {
+                        Text("音调").font(.caption)
+                        Slider(value: $aiUpKey, in: -12 ... 12, step: 1)
+                        Text("\(Int(aiUpKey))").font(.caption).monospacedDigit()
+                            .frame(width: 32)
+                    }
+                    Text("男→女用女声模型通常填 +2 ~ +6；0 为原音调。")
+                        .font(.caption).foregroundColor(.secondary)
+                    Button("AI 生成变声（上传到服务器）") { generateAI() }
+                        .disabled(cloud.busy || recorder.recordedURL == nil)
+                    if cloud.busy {
+                        HStack { ProgressView(); Text(cloud.status).font(.footnote) }
+                    }
+                    Text("需手机与换声服务器同一网络；首次使用前先启动 PC 上的服务。")
+                        .font(.caption).foregroundColor(.secondary)
                 }
 
                 if let url = resultURL {
@@ -176,6 +205,20 @@ struct ContentView: View {
                     status = "✗ \(error.localizedDescription)"
                     busy = false
                 }
+            }
+        }
+    }
+
+    private func generateAI() {
+        guard let src = recorder.recordedURL else { return }
+        let key = Int(aiUpKey)
+        cloud.convert(source: src, voice: "Female", upKey: key) { result in
+            switch result {
+            case .success(let url):
+                resultURL = url
+                status = "✓ AI 变声完成（\(key >= 0 ? "+" : "")\(key) 半音），试听后可分享。"
+            case .failure(let msg):
+                status = "✗ AI 变声失败：\(msg)"
             }
         }
     }

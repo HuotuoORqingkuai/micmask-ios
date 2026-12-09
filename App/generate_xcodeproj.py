@@ -18,6 +18,7 @@ files = {
     "Models/ModelFolderPicker.swift": uid(),
     "Services/AudioRecorder.swift": uid(),
     "Services/AudioProcessor.swift": uid(),
+    "Services/CloudVoice.swift": uid(),
     "Views/ContentView.swift": uid(),
 }
 build_files = {k: uid() for k in files}
@@ -89,7 +90,8 @@ s += (f"\t\t{group_models} /* Models */ = {{\n\t\t\tisa = PBXGroup;\n\t\t\tchild
       f"\t\t\tname = Models;\n\t\t\tsourceTree = \"<group>\";\n\t\t}};\n")
 s += (f"\t\t{group_services} /* Services */ = {{\n\t\t\tisa = PBXGroup;\n\t\t\tchildren = (\n"
       f"\t\t\t\t{files['Services/AudioRecorder.swift']} /* AudioRecorder.swift */,\n"
-      f"\t\t\t\t{files['Services/AudioProcessor.swift']} /* AudioProcessor.swift */,\n\t\t\t);\n"
+      f"\t\t\t\t{files['Services/AudioProcessor.swift']} /* AudioProcessor.swift */,\n"
+      f"\t\t\t\t{files['Services/CloudVoice.swift']} /* CloudVoice.swift */,\n\t\t\t);\n"
       f"\t\t\tname = Services;\n\t\t\tsourceTree = \"<group>\";\n\t\t}};\n")
 s += (f"\t\t{group_views} /* Views */ = {{\n\t\t\tisa = PBXGroup;\n\t\t\tchildren = (\n"
       f"\t\t\t\t{files['Views/ContentView.swift']} /* ContentView.swift */,\n\t\t\t);\n"
@@ -159,7 +161,7 @@ common_tgt = ("\t\t\t\tASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;\n"
     "\t\t\t\tGENERATE_INFOPLIST_FILE = YES;\n"
     "\t\t\t\tINFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;\n"
     "\t\t\t\tINFOPLIST_KEY_UILaunchScreen_Generation = YES;\n"
-    "\t\t\t\tINFOPLIST_KEY_NSMicrophoneUsageDescription = \"需要使用麦克风录音，用于本地变声处理，音频不会上传\";\n"
+    "\t\t\t\tINFOPLIST_KEY_NSMicrophoneUsageDescription = \"需要使用麦克风录音用于变声处理；AI 变声模式会将录音上传到你自己配置的换声服务器\";\n"
     "\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = 15.0;\n"
     "\t\t\t\tMARKETING_VERSION = 0.1.0;\n"
     "\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = com.micmask.ios.app;\n"
