@@ -65,6 +65,9 @@ jobs:
         with:
           path: src
 
+      - name: Install ldid
+        run: brew install ldid
+
       - name: Generate Xcode project
         working-directory: src/App
         run: python3 generate_xcodeproj.py
